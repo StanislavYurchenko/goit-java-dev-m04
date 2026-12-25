@@ -1,5 +1,5 @@
 SELECT
-    p.id AS name,
+    CONCAT('Project ', p.id) AS name,
     SUM(w.salary) * DATEDIFF('MONTH', p.start_date, p.finish_date) AS price
 FROM project p
          JOIN project_worker pw

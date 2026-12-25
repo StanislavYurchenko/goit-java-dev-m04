@@ -13,13 +13,14 @@ CREATE TABLE IF NOT EXISTS client (
 
 CREATE TABLE IF NOT EXISTS project (
     id IDENTITY PRIMARY KEY,
-    client_id BIGINT REFERENCES client(id),
-    start_date DATE,
-    finish_date DATE
+    client_id BIGINT NOT NULL REFERENCES client(id),
+    start_date DATE NOT NULL,
+    finish_date DATE NOT NULL,
+    CHECK (finish_date > start_date)
 );
 
 CREATE TABLE IF NOT EXISTS project_worker (
-    project_id BIGINT REFERENCES project(id),
+                                              project_id BIGINT REFERENCES project(id),
     worker_id BIGINT REFERENCES worker(id),
     PRIMARY KEY (project_id, worker_id)
-);
+    );
