@@ -23,4 +23,4 @@ CREATE TABLE IF NOT EXISTS project_worker (
     project_id BIGINT REFERENCES project(id),
     worker_id BIGINT REFERENCES worker(id),
     PRIMARY KEY (project_id, worker_id)
-    );
+);
